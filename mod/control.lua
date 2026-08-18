@@ -15,10 +15,16 @@ commands.add_command("export-stats", "Exports production statistics to JSON and 
         fluids[fluid_name] = count
     end
 
+    local kill_stats = force.get_kill_count_statistics(surface)
+    local kills = {}
+    for entity_name, count in pairs(kill_stats.input_counts) do
+        kills[entity_name] = count
+    end
 
     local export_data = {
-    items = result,
-    fluids = fluids
+        items = result,
+        fluids = fluids,
+        kills = kills
     }
     local json_string = helpers.table_to_json(export_data)
 
